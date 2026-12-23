@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Akshay K V**, focused on Data Analytics, Business Analytics, Operations Management, and Finance.
 
-**Live site:** https://akshaykvin.github.io/
+**Live site:** [akshaykvin.github.io](https://akshaykvin.github.io/)
 
 ## Contents
 - Modern single-page portfolio
