@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Akshay K V — Data Analytics, Business Analytics, Operations Management & Finance portfolio">
+<title>Akshay K V | Data & Business Analytics Portfolio</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --ink: #0f1c27;
+  --soft: #5a6f80;
+  --muted: #8a9ba8;
+  --line: #dce5ec;
+  --accent: #0b6b74;
+  --accent-soft: #e6f4f5;
+  --accent-dark: #08555c;
+  --success: #1a7f4b;
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(15, 28, 39, 0.06);
+  --shadow-hover: 0 12px 32px rgba(15, 28, 39, 0.1);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0c1520;
+    --surface: #152231;
+    --ink: #e8eef3;
+    --soft: #a3b4c2;
+    --muted: #7a8d9c;
+    --line: #243447;
+    --accent: #4ec8d1;
+    --accent-soft: #163a40;
+    --accent-dark: #62c4cc;
+    --shadow: 0 4px 24px rgba(0,0,0,0.35);
+    --shadow-hover: 0 12px 36px rgba(0,0,0,0.45);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.05rem/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent-dark); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 0.35rem 1.1rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.nav-links a { color: var(--soft); }
+.nav-links a:hover { color: var(--accent); }
+
+/* LAYOUT */
+main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+/* HERO */
+.hero {
+  padding: 4rem 0 3.5rem;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 800px) {
+  .hero { grid-template-columns: 1.3fr 1fr; padding: 5rem 0 4rem; }
+}
+.eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin: 0 0 0.75rem;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 3.8rem);
+  line-height: 1.08;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.headline {
+  font-size: 1.1rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.01em;
+}
+.location {
+  color: var(--soft);
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: all .2s;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.hero-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hero-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.hero-card li:last-child { border-bottom: none; }
+.hero-card .label { color: var(--soft); }
+.hero-card .value { font-weight: 600; text-align: right; }
+
+/* SECTIONS */
+section {
+  margin-top: 3.5rem;
+  scroll-margin-top: 5rem;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.section-header h2 {
+  font-size: 1.55rem;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.section-header .line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  min-width: 40px;
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 720px) {
+  .about-grid { grid-template-columns: 1.6fr 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.6rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow .25s, transform .25s;
+}
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+.card p { margin: 0 0 1rem; color: var(--soft); }
+.card p:last-child { margin-bottom: 0; }
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 650;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* PROJECT */
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid;
+}
+@media (min-width: 800px) {
+  .project-card { grid-template-columns: 1.1fr 1fr; }
+}
+.project-visual {
+  background: linear-gradient(145deg, var(--accent-soft), color-mix(in srgb, var(--accent) 18%, var(--surface)));
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 220px;
+}
+.project-visual .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  width: fit-content;
+  border: 1px solid var(--line);
+}
+.project-visual .status::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.project-visual h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.project-body {
+  padding: 1.75rem 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.project-body p { margin: 0; color: var(--soft); font-size: 0.98rem; }
+.project-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.meta-item {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+.meta-item .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 650; }
+.meta-item .value { font-weight: 650; font-size: 0.92rem; margin-top: 0.15rem; }
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* TRAINING / EXPERIENCE */
+.timeline {
+  display: grid;
+  gap: 1rem;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow);
+}
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 0.45rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.timeline-content h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.08rem;
+}
+.timeline-content .org {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+.timeline-content .period {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 550;
+  margin-bottom: 0.5rem;
+}
+.timeline-content p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* SKILLS */
+.skills-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+.skill-group h3 {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.skill-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 550;
+  transition: border-color .2s, background .2s;
+}
+.skill-pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.skill-pill.learning {
+  border-style: dashed;
+  color: var(--soft);
+}
+
+/* EDUCATION */
+.edu-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .edu-grid { grid-template-columns: 1fr 1fr; }
+}
+.edu-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+.edu-card .degree {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+.edu-card .period {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+.edu-card p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* ACADEMIC */
+.academic-list {
+  display: grid;
+  gap: 1rem;
+}
+.academic-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow);
+}
+.academic-item h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+.academic-item p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* CONTACT */
+.contact-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.contact-section p {
+  color: var(--soft);
+  margin: 0 0 1.25rem;
+  max-width: 32rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all .2s;
+}
+.contact-links a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* FOOTER */
+footer {
+  max-width: 72rem;
+  margin: 3rem auto 0;
+  padding: 1.5rem 1.5rem 2.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* UTILITIES */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+@media (max-width: 540px) {
+  .nav { padding: 0.8rem 1rem; }
+  main { padding: 0 1rem 3rem; }
+  .hero { padding: 2.5rem 0 2rem; }
+  .project-meta { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <a href="#top" class="brand">Akshay KV <span>/ Analytics</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Analytics Portfolio</p>
+      <h1>I'm Akshay K V</h1>
+      <p class="headline">Data Analytics · Business Analytics · Operations · Finance</p>
+      <p class="location">Based in Palakkad, Keralam, India</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        <a class="btn btn-ghost" href="https://github.com/akshaykvin" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Quick profile">
+      <h3>At a glance</h3>
+      <ul>
+        <li><span class="label">Focus</span><span class="value">Business Analytics</span></li>
+        <li><span class="label">Current</span><span class="value">Data Analytics Trainee</span></li>
+        <li><span class="label">Education</span><span class="value">MBA (2024–26)</span></li>
+        <li><span class="label">Tools</span><span class="value">Excel · SQL · Power BI</span></li>
+        <li><span class="label">Location</span><span class="value">Kerala, India</span></li>
+      </ul>
+    </aside>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <p>I am an MBA graduate in Business Analytics and Operations Management with a B.Com in Finance. I am interested in using data to support business decisions, improve processes, and measure operational performance. My interests span data analytics, business operations, and financial decision-making.</p>
+        <p>I am building practical skills through Data Analytics training at Intilaq Technologies and a retail sales and operations project using Excel and SQL. My background also includes survey-based academic research and a marketing and sales internship. Through these experiences, I have practiced organizing information, interpreting findings, and communicating insights clearly.</p>
+        <p>I will continue updating this portfolio as my training and projects progress.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 0.75rem;font-size:1rem;color:var(--accent);">Core interests</h3>
+        <div class="tag-row">
+          <span class="tag">Data Analytics</span>
+          <span class="tag">Business Intelligence</span>
+          <span class="tag">Operations</span>
+          <span class="tag">Process Improvement</span>
+          <span class="tag">Financial Analysis</span>
+          <span class="tag">Decision Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <h2>Featured Project</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <article class="project-card">
+      <div class="project-visual">
+        <span class="status">In Progress</span>
+        <h3>Retail Sales &amp; Operations Performance Analysis</h3>
+        <p style="margin:0;color:var(--soft);font-size:0.95rem;">Superstore retail dataset · Sales, profitability, discounts, shipping, returns &amp; data quality</p>
+      </div>
+      <div class="project-body">
+        <p>End-to-end analysis of a retail Superstore dataset focused on sales performance, profitability drivers, discount impact, shipping efficiency, returns patterns, and data-quality issues. The goal is to surface actionable insights that support operational and commercial decisions.</p>
+        <div class="project-meta">
+          <div class="meta-item">
+            <div class="label">Completed</div>
+            <div class="value">Excel analysis + dashboard · SQL Server scripts · Documented findings</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Planned next</div>
+            <div class="value">Python analysis · Power BI interactive dashboard</div>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary" href="https://github.com/akshaykvin/business-data-analytics-portfolio/tree/main/06_Integrated_Projects/Project_01_Retail_Sales_Operations_Analysis" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/akshaykvin" target="_blank" rel="noopener">All repositories</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- EXPERIENCE / TRAINING -->
+  <section id="experience">
+    <div class="section-header">
+      <h2>Experience &amp; Training</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <h3>Data Analytics Trainee</h3>
+          <div class="org">Intilaq Technologies Pvt. Ltd., Kochi</div>
+          <div class="period">October 2026 – Present</div>
+          <p>Hands-on training in data analytics. Excel completed. Currently developing SQL and Tableau visualisation &amp; dashboard skills. Building practical capability for business-oriented analysis and reporting.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <h3>Marketing and Sales Intern</h3>
+          <div class="org">Vidhya Mithra Pvt. Ltd. (Learnley Educational Solutions), Kochi</div>
+          <div class="period">2 months</div>
+          <p>Handled 100+ daily leads with telecalling, follow-ups, market research, counselling and lead tracking. Gained exposure to sales processes, customer communication and performance tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <h2>Skills</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="card skill-group">
+        <h3>Practical tools</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">Excel</span>
+          <span class="skill-pill">SQL Server</span>
+          <span class="skill-pill">Data Cleaning</span>
+          <span class="skill-pill">Dashboarding</span>
+          <span class="skill-pill">Descriptive Statistics</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Currently learning</h3>
+        <div class="skill-pills">
+          <span class="skill-pill learning">Python</span>
+          <span class="skill-pill learning">Power BI</span>
+          <span class="skill-pill learning">Tableau</span>
+          <span class="skill-pill learning">Advanced SQL</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Analytical strengths</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">Business Analysis</span>
+          <span class="skill-pill">Operations Metrics</span>
+          <span class="skill-pill">Survey Analysis</span>
+          <span class="skill-pill">Correlation &amp; Regression</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Soft skills</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">Clear Communication</span>
+          <span class="skill-pill">Problem Structuring</span>
+          <span class="skill-pill">Stakeholder Focus</span>
+          <span class="skill-pill">Continuous Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header">
+      <h2>Education</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="card edu-card">
+        <div class="degree">MBA · Business Analytics &amp; Operations Management</div>
+        <h3>Jai Bharath School of Management Studies</h3>
+        <div class="period">M.G. University · 2024–2026</div>
+        <p>Focus on analytics-driven decision making, operations management and business performance measurement.</p>
+      </div>
+      <div class="card edu-card">
+        <div class="degree">B.Com · Finance</div>
+        <h3>Allied Management College</h3>
+        <div class="period">University of Calicut · 2021–2024</div>
+        <p>Foundation in financial accounting, analysis and commercial principles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMIC PROJECTS -->
+  <section id="academic">
+    <div class="section-header">
+      <h2>Academic Projects</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <div class="academic-list">
+      <div class="academic-item">
+        <h3>MBA: Banking Service Quality and Customer Satisfaction</h3>
+        <p>Study of service quality and customer satisfaction in banking in Ottapalam Taluk. Collected and analysed 110+ survey responses in Excel using descriptive statistics, correlation and regression to identify key drivers of satisfaction.</p>
+      </div>
+      <div class="academic-item">
+        <h3>B.Com: Employee Stress in the Banking Sector</h3>
+        <p>Explored factors contributing to employee stress in the banking sector in Ottapalam Taluk based on 66 survey responses. Structured findings to highlight major stressors and implications for workplace practices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Contact</h2>
+      <div class="line" aria-hidden="true"></div>
+    </div>
+    <div class="contact-section">
+      <p>Open to opportunities in data analytics, business analytics and operations roles. Feel free to reach out for collaboration, feedback or conversations about data-driven decision making.</p>
+      <div class="contact-links">
+        <a href="mailto:akshaykv@zohomail.in">✉ Email</a>
+        <a href="tel:+917994842122">📞 Phone</a>
+        <a href="https://www.linkedin.com/in/akshaykvin/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/akshaykvin" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Akshay K V · Analytics Portfolio · Built with care</p>
+</footer>
+</body>
+</html>
